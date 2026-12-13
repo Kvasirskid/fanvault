@@ -92,7 +92,7 @@ The bridge reads QR codes with ZXing and compares photos with OpenCV. A visual m
 | --- | --- |
 | Interface | [React 19 and TanStack Start routes](src/routes/), Tailwind CSS, TanStack Query and an [Android wrapper](mobile/) |
 | Server | [Server functions](src/lib/api/) and [HTTP routes](src/routes/api/) running in the Cloudflare Vite runtime |
-| Data | [Base44 entities](base44/entities/) for hosting and a [local D1 store](src/lib/local-store.server.js) for development |
+| Data | [Base44 entities](cofigdata_fold/entities/) for hosting and a [local D1 store](src/lib/local-store.server.js) for development |
 | Camera | [Arduino firmware](firmware/FanVault/), a [Python bridge](hardware/bridge.py) and [image comparison](hardware/vision.py) |
 | Project site | [Static HTML, CSS and JavaScript](docs/) with bundled screenshots and fonts |
 
