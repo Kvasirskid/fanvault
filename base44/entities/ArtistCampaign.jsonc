@@ -1,0 +1,89 @@
+{
+  "name": "ArtistCampaign",
+  "type": "object",
+  "properties": {
+    "artist_id": {
+      "type": "string"
+    },
+    "artist_name": {
+      "type": "string",
+      "default": "Travis Scott"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "event_name": {
+      "type": "string"
+    },
+    "capacity": {
+      "type": "number",
+      "description": "Maximum creations the artist agreed to receive"
+    },
+    "approved_count": {
+      "type": "number",
+      "default": 0
+    },
+    "allowed_categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "submission_deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "deposit_deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "selection_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "campaign_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "open",
+        "closed",
+        "raffled"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow",
+        "purple"
+      ],
+      "default": "open"
+    },
+    "rules": {
+      "type": "string"
+    },
+    "sponsor_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "artist_id",
+    "capacity"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

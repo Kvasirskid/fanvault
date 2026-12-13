@@ -1,0 +1,165 @@
+{
+  "name": "Submission",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "artist_id": {
+      "type": "string"
+    },
+    "artist_name": {
+      "type": "string"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "materials": {
+      "type": "string"
+    },
+    "dimensions": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string",
+      "description": "Private message to the artist. Never published."
+    },
+    "reference_images": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reference_phash": {
+      "type": "string",
+      "description": "64-bit aHash of the front photo, used for duplicate and deposit checks"
+    },
+    "analysis_result": {
+      "type": "object"
+    },
+    "analysis_mode": {
+      "type": "string",
+      "enum": [
+        "external",
+        "demo",
+        "manual"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "DRAFT",
+        "SUBMITTED",
+        "AI_ANALYSIS",
+        "MANUAL_REVIEW",
+        "APPROVED",
+        "RAFFLE_PENDING",
+        "SELECTED",
+        "WAITLISTED",
+        "NOT_SELECTED",
+        "PHYSICAL_INSPECTION_PENDING",
+        "ACCESS_AUTHORIZED",
+        "DEPOSITED",
+        "FINAL_SECURITY_REVIEW",
+        "DELIVERED",
+        "REJECTED",
+        "EXPIRED"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "blue",
+        "yellow",
+        "green",
+        "purple",
+        "green",
+        "yellow",
+        "gray",
+        "yellow",
+        "green",
+        "purple",
+        "yellow",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "SUBMITTED"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "review_reason": {
+      "type": "string"
+    },
+    "resubmit_allowed": {
+      "type": "boolean",
+      "default": false
+    },
+    "raffle_rank": {
+      "type": "number"
+    },
+    "deposit_deadline": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "declined": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "user_id",
+    "campaign_id",
+    "title",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

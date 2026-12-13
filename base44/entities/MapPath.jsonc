@@ -1,0 +1,41 @@
+{
+  "name": "MapPath",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "start_location_id": {
+      "type": "string"
+    },
+    "end_location_id": {
+      "type": "string"
+    },
+    "distance": {
+      "type": "number",
+      "description": "Approximate walking distance in metres"
+    }
+  },
+  "required": [
+    "start_location_id",
+    "end_location_id"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

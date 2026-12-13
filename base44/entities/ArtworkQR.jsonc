@@ -1,0 +1,88 @@
+{
+  "name": "ArtworkQR",
+  "type": "object",
+  "properties": {
+    "submission_id": {
+      "type": "string"
+    },
+    "artist_id": {
+      "type": "string"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "token_hash": {
+      "type": "string"
+    },
+    "token": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string"
+    },
+    "authorization": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "original": {
+      "type": "string"
+    },
+    "session": {
+      "type": "string"
+    },
+    "device": {
+      "type": "string"
+    },
+    "scanned_at": {
+      "type": "string"
+    },
+    "captured_at": {
+      "type": "string"
+    },
+    "compared_at": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string"
+    },
+    "capture": {
+      "type": "string"
+    },
+    "visualization": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "object"
+    },
+    "demo": {
+      "type": "boolean"
+    }
+  },
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

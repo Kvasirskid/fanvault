@@ -1,0 +1,9 @@
+{
+  "backend": "http://127.0.0.1:5173",
+  "device": "studio-01",
+  "bridge_token": "",
+  "camera_ip": "192.168.1.55",
+  "camera_token": "",
+  "timeout": 5,
+  "interval": 1.0
+}

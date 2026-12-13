@@ -1,0 +1,74 @@
+{
+  "name": "MapLocation",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "stage",
+        "entrance",
+        "food",
+        "creative",
+        "merch",
+        "info",
+        "station"
+      ],
+      "enumColors": [
+        "purple",
+        "blue",
+        "yellow",
+        "green",
+        "pink",
+        "gray",
+        "blue"
+      ]
+    },
+    "x_coordinate": {
+      "type": "number",
+      "description": "Percent of map width (0-100)"
+    },
+    "y_coordinate": {
+      "type": "number",
+      "description": "Percent of map height (0-100)"
+    },
+    "locker_station_id": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "opening_hours": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "x_coordinate",
+    "y_coordinate"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

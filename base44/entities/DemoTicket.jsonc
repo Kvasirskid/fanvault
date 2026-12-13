@@ -1,0 +1,70 @@
+{
+  "name": "DemoTicket",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Fictional demonstration ticket identifier"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "event_name": {
+      "type": "string"
+    },
+    "ticket_type": {
+      "type": "string"
+    },
+    "holder_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "valid",
+        "invalid",
+        "expired",
+        "cancelled",
+        "duplicate"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "red",
+        "yellow",
+        "purple"
+      ],
+      "default": "valid"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "event_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

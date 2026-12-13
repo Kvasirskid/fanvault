@@ -1,0 +1,90 @@
+{
+  "name": "ArtworkPublication",
+  "type": "object",
+  "properties": {
+    "event_id": { "type": "string" },
+    "like_count": { "type": "number", "default": 0 },
+    "submission_id": {
+      "type": "string"
+    },
+    "creator_id": {
+      "type": "string"
+    },
+    "campaign_id": {
+      "type": "string"
+    },
+    "artist_id": {
+      "type": "string"
+    },
+    "artist_name": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Public display name or anonymous alias"
+    },
+    "anonymous": {
+      "type": "boolean",
+      "default": false
+    },
+    "publication_consent": {
+      "type": "boolean",
+      "default": false
+    },
+    "moderation_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "pending"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "votes": {
+      "type": "number",
+      "default": 0,
+      "description": "Cached total, always recomputed from PollVote records"
+    }
+  },
+  "required": [
+    "submission_id",
+    "creator_id",
+    "image"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

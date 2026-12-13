@@ -1,0 +1,83 @@
+{
+  "name": "Locker",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "location_label": {
+      "type": "string"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "device_secret_hash": {
+      "type": "string",
+      "description": "SHA-256 of the ESP32 device secret"
+    },
+    "connection_status": {
+      "type": "string",
+      "enum": [
+        "online",
+        "offline"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "offline"
+    },
+    "last_heartbeat": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "demo",
+        "live"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "demo"
+    },
+    "compartments_count": {
+      "type": "number",
+      "default": 6
+    },
+    "last_error": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "device_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

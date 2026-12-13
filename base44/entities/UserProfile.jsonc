@@ -1,0 +1,94 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Owner user id"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Fan display name"
+    },
+    "email": {
+      "type": "string"
+    },
+    "avatar": {
+      "type": "string",
+      "description": "Public image url or private file uri"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "ro"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow"
+      ],
+      "default": "en"
+    },
+    "staff_role": {
+      "type": "string",
+      "description": "Operational role used by staff screens only. Never trusted by database rules.",
+      "enum": [
+        "fan",
+        "moderator",
+        "organizer",
+        "artist_manager"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "purple",
+        "pink"
+      ],
+      "default": "fan"
+    },
+    "favorite_artist_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artist_id": {
+      "type": "string",
+      "description": "For artist_manager accounts: the artist they represent"
+    },
+    "preferred_event_id": {
+      "type": "string",
+      "description": "Preferred festival shown in the Festival Pass wallet"
+    }
+  },
+  "required": [
+    "user_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

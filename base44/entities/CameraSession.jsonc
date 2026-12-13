@@ -1,0 +1,72 @@
+{
+  "name": "CameraSession",
+  "type": "object",
+  "properties": {
+    "challenge":{"type":"string"},
+    "source": {"type":"string"},
+    "device": {
+      "type": "string"
+    },
+    "staff": {
+      "type": "string"
+    },
+    "phase": {
+      "type": "string"
+    },
+    "expires_at": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "seen": {
+      "type": "string"
+    },
+    "last_capture": {
+      "type": "string"
+    },
+    "preview": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "qr": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "artist": {
+      "type": "string"
+    },
+    "original": {
+      "type": "string"
+    },
+    "demo": {
+      "type": "boolean"
+    }
+  },
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

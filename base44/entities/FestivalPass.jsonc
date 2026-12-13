@@ -1,0 +1,149 @@
+{
+  "name": "FestivalPass",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Owner of the pass"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "event_name": {
+      "type": "string"
+    },
+    "ticket_type": {
+      "type": "string",
+      "description": "e.g. General Access, VIP, Day ticket"
+    },
+    "holder_name": {
+      "type": "string"
+    },
+    "code_masked": {
+      "type": "string",
+      "description": "Masked ticket identifier shown to the user"
+    },
+    "code_hash": {
+      "type": "string",
+      "description": "SHA-256 of the normalised ticket identifier"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_manual",
+        "verified",
+        "rejected",
+        "revoked",
+        "duplicate"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red",
+        "gray",
+        "purple"
+      ],
+      "default": "pending_manual"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "demo",
+        "manual",
+        "provider"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "purple"
+      ],
+      "default": "manual"
+    },
+    "provider_name": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "qr",
+        "screenshot",
+        "pdf",
+        "manual"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow",
+        "gray"
+      ]
+    },
+    "event_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "rejection_reason": {
+      "type": "string"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_uri": {
+      "type": "string",
+      "description": "Private upload kept only while staff review is pending"
+    },
+    "duplicate_of": {
+      "type": "string",
+      "description": "FestivalPass id already holding this ticket"
+    },
+    "staff_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "event_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

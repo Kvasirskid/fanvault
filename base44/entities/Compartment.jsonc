@@ -1,0 +1,79 @@
+{
+  "name": "Compartment",
+  "type": "object",
+  "properties": {
+    "locker_id": {
+      "type": "string"
+    },
+    "compartment_number": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "available",
+        "reserved",
+        "occupied",
+        "manual_review",
+        "out_of_service",
+        "offline"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow",
+        "red",
+        "gray"
+      ],
+      "default": "available"
+    },
+    "reserved_submission_id": {
+      "type": "string"
+    },
+    "door_status": {
+      "type": "string",
+      "enum": [
+        "closed",
+        "open",
+        "unknown"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "closed"
+    },
+    "last_event_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "locker_id",
+    "compartment_number"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

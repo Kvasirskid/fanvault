@@ -1,0 +1,105 @@
+{
+  "name": "AIServiceConfiguration",
+  "type": "object",
+  "properties": {
+    "service_type": {
+      "type": "string",
+      "enum": [
+        "object_classification",
+        "ocr",
+        "similarity",
+        "moderation"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "yellow"
+      ]
+    },
+    "provider_name": {
+      "type": "string"
+    },
+    "endpoint": {
+      "type": "string"
+    },
+    "model_identifier": {
+      "type": "string"
+    },
+    "auth_method": {
+      "type": "string",
+      "enum": [
+        "bearer",
+        "api_key_header",
+        "none"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray"
+      ],
+      "default": "bearer"
+    },
+    "timeout_ms": {
+      "type": "number",
+      "default": 20000
+    },
+    "enabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "live",
+        "demo",
+        "manual"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "demo"
+    },
+    "cost_per_call": {
+      "type": "number",
+      "default": 0
+    },
+    "last_success_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_error": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "service_type"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

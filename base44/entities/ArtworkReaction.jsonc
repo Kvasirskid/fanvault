@@ -1,0 +1,16 @@
+{
+  "name": "ArtworkReaction",
+  "type": "object",
+  "properties": {
+    "artwork_id": { "type": "string" },
+    "user_id": { "type": "string" },
+    "kind": { "type": "string", "enum": ["like", "save"], "enumColors": ["red", "blue"] }
+  },
+  "required": ["artwork_id", "user_id", "kind"],
+  "rls": {
+    "read": { "user_condition": { "role": "admin" } },
+    "create": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

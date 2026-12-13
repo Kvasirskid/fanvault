@@ -1,0 +1,101 @@
+{
+  "name": "Deposit",
+  "type": "object",
+  "properties": {
+    "submission_id": {
+      "type": "string"
+    },
+    "compartment_id": {
+      "type": "string"
+    },
+    "locker_id": {
+      "type": "string"
+    },
+    "reference_image": {
+      "type": "string"
+    },
+    "deposited_image": {
+      "type": "string"
+    },
+    "deposited_phash": {
+      "type": "string"
+    },
+    "reference_weight": {
+      "type": "number"
+    },
+    "deposited_weight": {
+      "type": "number"
+    },
+    "similarity_score": {
+      "type": "number"
+    },
+    "similarity_method": {
+      "type": "string"
+    },
+    "category_match": {
+      "type": "boolean"
+    },
+    "door_closed": {
+      "type": "boolean"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "consistent",
+        "manual_review",
+        "failed"
+      ],
+      "enumColors": [
+        "green",
+        "yellow",
+        "red"
+      ],
+      "default": "manual_review"
+    },
+    "verification_notes": {
+      "type": "string"
+    },
+    "deposited_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "demo",
+        "live"
+      ],
+      "enumColors": [
+        "yellow",
+        "green"
+      ],
+      "default": "demo"
+    }
+  },
+  "required": [
+    "submission_id",
+    "compartment_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <title>FANVAULT — Made by fans. Delivered to artists.</title>
+  <meta name="description" content="Explore FANVAULT, a festival prototype for sharing handmade fan art and handing it to artists through staffed locker stations.">
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="preload" href="assets/barlow.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="showcase.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="star" viewBox="0 0 40 40"><path d="M20 0Q20 20 40 20Q20 20 20 40Q20 20 0 20Q20 20 20 0" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="brand" viewBox="0 0 40 40"><rect x="1.5" y="1.5" width="37" height="37" rx="10"/><path d="m10 11 10 20 10-20" stroke-width="4"/><circle cx="20" cy="8" r="2" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="logo" href="#top" aria-label="FanVault home"><svg aria-hidden="true"><use href="#brand"/></svg>FAN<span>VAULT</span></a>
+    <nav aria-label="Main"><a href="#tour">App tour</a><a href="#process">How it works</a><a href="#setup">Setup</a></nav>
+    <a class="button source" href="../README.md" data-repo><span>Project README</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap split">
+        <div class="intro">
+          <div class="label"><i></i> Festival tech &nbsp;/&nbsp; Prototype</div>
+          <h1>Made by fans.<br>Delivered to<br><em>artists.<svg viewBox="0 0 350 32" aria-hidden="true"><path d="M5 25Q119 2 344 7Q148 11 65 29" /></svg></em></h1>
+          <p>Give handmade fan art a way backstage. Fans share their work, festival staff check each piece, and artists receive it through a supervised locker handoff.</p>
+          <div class="actions"><a class="button accent" href="#tour">Explore the app <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#setup" class="text-link">Run locally <span>↘</span></a></div>
+        </div>
+        <div class="stage" aria-label="FANVAULT mobile previews">
+          <div class="halo"></div>
+          <div class="orbit"></div><div class="orbit two"></div>
+          <svg class="twinkle" aria-hidden="true"><use href="#star"/></svg>
+          <div class="phone rear"><img src="assets/art.png" width="780" height="1688" alt="Blue Ink, a portrait in the FANVAULT community feed"></div>
+          <div class="phone front"><img src="assets/home.png" width="780" height="1688" alt="The festival home screen with artist submissions open"></div>
+          <svg class="sticker" viewBox="0 0 160 160" aria-hidden="true">
+            <path fill="currentColor" stroke="none" d="M80 0 91 17 107 5 112 25 131 18 129 39 149 39 140 57 160 64 145 79 160 93 141 100 149 120 128 119 130 141 111 134 106 155 91 142 80 160 69 143 53 155 48 135 29 142 31 121 11 121 20 103 0 96 15 81 0 67 19 60 11 40 32 41 30 19 49 26 54 5 69 18Z"/>
+            <g stroke="#09090b" stroke-width="6"><path d="M76 119C67 102 29 72 46 53Q59 39 79 68C93 28 132 42 113 76Q105 91 76 119Z"/><path d="M79 115Q85 95 103 78" stroke-width="3"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <div class="strip"><div class="wrap">
+      <span>2 concept festivals</span><svg aria-hidden="true"><use href="#star"/></svg><span>8 demo stations</span><svg aria-hidden="true"><use href="#star"/></svg><span>96 compartments</span><svg aria-hidden="true"><use href="#star"/></svg><span>Web + Android</span>
+    </div></div>
+    <section class="wrap tour" id="tour">
+      <div class="tour-copy">
+        <div class="label"><i></i> 01 &nbsp;/&nbsp; App tour</div>
+        <h2>Inside the vault.</h2>
+        <div class="choices" aria-label="Select an app screen" role="group">
+          <button type="button" aria-pressed="true" data-image="artists" data-alt="Artist campaigns with genre, capacity and availability">
+            <b>01</b><span>Artist campaigns<small>Find an open campaign, check what the artist accepts and submit a photo of your creation.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button type="button" aria-pressed="false" data-image="art" data-alt="A blue pen portrait with like, save and share actions">
+            <b>02</b><span>Fan art feed<small>Choose whether to publish your work. Double-tap a drawing to like it or save it privately.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button type="button" aria-pressed="false" data-image="poll" data-alt="A community poll featuring the Pearl Noir and Blue Ink sketches">
+            <b>03</b><span>Community polls<small>Pick a favorite portrait and see how others voted. Likes and votes never decide who gets a locker.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+          <button type="button" aria-pressed="false" data-image="map" data-alt="A schematic festival map showing four staffed locker stations">
+            <b>04</b><span>Festival map<small>Check station availability and find your assigned drop-off point on a concept festival map.</small></span><svg aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+      </div>
+      <figure class="viewer">
+        <div class="phone"><img id="screen" src="assets/artists.png" alt="Artist campaigns with genre, capacity and availability" width="780" height="1688" loading="lazy"></div>
+        <figcaption aria-live="polite">01 / 04 &nbsp;·&nbsp; Artist campaigns</figcaption>
+        <button type="button" aria-label="Previous screen" id="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" aria-label="Next screen" id="next"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </figure>
+    </section>
+    <section id="process">
+      <div class="wrap">
+        <div class="label"><i></i> 02 &nbsp;/&nbsp; How it works</div>
+        <h2>From sketch to handoff.</h2>
+        <ol>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="8" width="48" height="48" rx="7"/><circle cx="21" cy="22" r="5"/><path d="m8 46 13-12 9 8 12-15 13 14"/></svg>
+            <h3>Submit the artwork</h3><p>A fan uploads a photo. Staff review the submission and check festival eligibility. If demand exceeds capacity, a raffle allocates the available places.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 21V7h14m22 0h14v14m0 22v14H43m-22 0H7V43M3 32h58"/><rect x="17" y="16" width="9" height="9"/><rect x="38" y="16" width="9" height="9"/><rect x="17" y="39" width="9" height="9"/><path d="M38 39h9v9m-9 0v-1"/></svg>
+            <h3>Check the original</h3><p>At the station, an ESP32-CAM scans the artwork QR and takes a fresh photo. A Python bridge compares it with the upload and flags uncertain matches for review.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="5" width="44" height="53" rx="4"/><path d="M24 15h16m-16 6h16M19 32v9m-5 17v3m36-3v3"/><circle cx="41" cy="42" r="9"/><path d="m37 42 3 3 5-6"/></svg>
+            <h3>Supervise the drop-off</h3><p>Staff inspect the piece before issuing a separate locker pass. They supervise the deposit, give final clearance and record delivery to the artist.</p>
+          </li>
+        </ol>
+        <details><summary>What does the hardware demo control?</summary><p>The local demo tests QR recognition and visual comparison. The artwork QR identifies the submission. A camera match alone cannot open a locker or authorize a deposit. The project includes concept stations and a software simulation of locker operations.</p></details>
+      </div>
+    </section>
+    <section class="wrap setup" id="setup">
+      <div><div class="label"><i></i> 03 &nbsp;/&nbsp; Developer setup</div>
+        <h2>Run it locally.</h2>
+        <p>Start with Windows, Node.js 26 and a linked Base44 app. Set your public app ID in <code>.env.local</code>, then run these commands from the project folder.</p>
+        <a class="text-link" href="../README.md#quick-start" data-repo="#quick-start">Read the setup guide <span>↗</span></a>
+      </div>
+      <div class="terminal">
+        <div><span>PowerShell</span><button type="button" id="copy">Copy commands</button></div>
+        <pre><code>npm.cmd ci
+.\Start-FanVault.cmd</code></pre>
+        <p>Open <code>localhost:5173</code> and keep the terminal running. The app tour above works without a server or camera.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="logo" href="#top"><svg aria-hidden="true"><use href="#brand"/></svg>FAN<span>VAULT</span></a>
+    <p>Independent prototype with fictional artist campaigns and illustrative festival maps.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

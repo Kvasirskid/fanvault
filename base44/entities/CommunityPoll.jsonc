@@ -1,0 +1,104 @@
+{
+  "name": "CommunityPoll",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "artist_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "poll_type": {
+      "type": "string",
+      "enum": [
+        "artwork",
+        "single",
+        "multiple",
+        "image",
+        "artist",
+        "rating"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "gray"
+      ],
+      "default": "single"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "max_votes_per_user": {
+      "type": "number",
+      "default": 1
+    },
+    "results_visibility": {
+      "type": "string",
+      "enum": [
+        "always",
+        "after_vote",
+        "after_close"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "yellow"
+      ],
+      "default": "after_vote"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "closed"
+      ],
+      "enumColors": [
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "default": "draft"
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "poll_type"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

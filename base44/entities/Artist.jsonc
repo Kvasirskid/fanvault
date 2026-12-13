@@ -1,0 +1,83 @@
+{
+  "name": "Artist",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "genre": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string",
+      "enum": [
+        "RO",
+        "INTL"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "nationality": {
+      "type": "string",
+      "description": "Display nationality, e.g. Romanian, British"
+    },
+    "description": {
+      "type": "string"
+    },
+    "event_id": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string"
+    },
+    "performance_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "gallery": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fan art gallery image urls"
+    },
+    "trending": {
+      "type": "boolean",
+      "default": false
+    },
+    "participation_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "manager_user_id": {
+      "type": "string",
+      "description": "Optional artist manager account"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

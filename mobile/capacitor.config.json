@@ -1,0 +1,16 @@
+{
+  "appId": "ro.fanvault.mobile",
+  "appName": "FANVAULT",
+  "webDir": "www",
+  "backgroundColor": "#08090C",
+  "server": {
+    "url": "http://127.0.0.1:5173",
+    "errorPath": "index.html"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "loggingBehavior": "none"
+}

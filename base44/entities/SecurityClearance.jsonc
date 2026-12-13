@@ -1,0 +1,74 @@
+{
+  "name": "SecurityClearance",
+  "type": "object",
+  "properties": {
+    "submission_id": {
+      "type": "string"
+    },
+    "clearance_type": {
+      "type": "string",
+      "enum": [
+        "physical_inspection",
+        "final_clearance"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "staff_id": {
+      "type": "string"
+    },
+    "staff_name": {
+      "type": "string"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    },
+    "reference_weight": {
+      "type": "number"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "submission_id",
+    "clearance_type",
+    "result"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

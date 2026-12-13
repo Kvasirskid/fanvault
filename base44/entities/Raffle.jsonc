@@ -1,0 +1,80 @@
+{
+  "name": "Raffle",
+  "type": "object",
+  "properties": {
+    "campaign_id": {
+      "type": "string"
+    },
+    "artist_name": {
+      "type": "string"
+    },
+    "eligible_count": {
+      "type": "number"
+    },
+    "capacity": {
+      "type": "number"
+    },
+    "selected_submissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "waiting_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "automatic",
+        "raffle"
+      ],
+      "enumColors": [
+        "green",
+        "purple"
+      ]
+    },
+    "executed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "executed_by": {
+      "type": "string"
+    },
+    "audit_seed": {
+      "type": "string",
+      "description": "Random seed used for the selection, kept for audit"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "campaign_id"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
